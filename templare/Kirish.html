@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🏫 Kurslar Bosh Sahifasi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+    padding:30px 15px;
+
+    background:linear-gradient(-45deg,#4facfe,#00f2fe,#43e97b,#38f9d7);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+
+    overflow-y:auto;
+
+}
+
+@keyframes bgMove{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+body::before,
+body::after{
+
+content:"";
+position:fixed;
+width:280px;
+height:280px;
+border-radius:50%;
+background:rgba(255,255,255,.12);
+z-index:-1;
+animation:float 8s ease-in-out infinite;
+
+}
+
+body::before{
+
+top:-100px;
+left:-100px;
+
+}
+
+body::after{
+
+bottom:-100px;
+right:-100px;
+animation-delay:2s;
+
+}
+
+@keyframes float{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(30px);
+}
+
+}
+
+.container{
+
+width:520px;
+max-width:100%;
+margin:40px auto;
+
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(18px);
+
+border-radius:25px;
+
+padding:35px;
+
+text-align:center;
+
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+
+}
+
+.icon{
+
+font-size:70px;
+margin-bottom:15px;
+animation:bounce 2s infinite;
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-10px);
+}
+
+}
+
+h3{
+
+color:white;
+font-size:24px;
+margin-bottom:10px;
+
+}
+
+h1{
+
+color:white;
+font-size:42px;
+margin-bottom:15px;
+
+}
+
+p{
+
+color:white;
+font-size:17px;
+margin-bottom:35px;
+line-height:1.7;
+
+}
+
+.btn{
+
+display:block;
+
+width:100%;
+
+padding:15px;
+
+margin-top:15px;
+
+border-radius:15px;
+
+text-decoration:none;
+
+font-size:18px;
+
+font-weight:bold;
+
+color:white;
+
+transition:.3s;
+
+}
+
+.list{
+
+background:#2196F3;
+
+}
+
+.list:hover{
+
+background:#1565C0;
+transform:translateY(-4px);
+
+}
+
+.add{
+
+background:#4CAF50;
+
+}
+
+.add:hover{
+
+background:#2E7D32;
+transform:translateY(-4px);
+
+}
+
+.footer{
+
+margin-top:30px;
+
+color:white;
+
+font-size:14px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="icon">
+🎓📚
+</div>
+
+<h3>Assalomu alaykum 👋</h3>
+
+<h1>Xush Kelibsiz</h1>
+
+<p>
+Kurslar boshqaruv tizimiga xush kelibsiz.
+Bu yerda kurslarni qo'shish, ko'rish, tahrirlash va o'chirish mumkin.
+</p>
+
+<a href="{% url 'royhat' %}" class="btn list">
+📚 Kurslar Ro'yxati
+</a>
+
+<a href="{% url 'create_course' %}" class="btn add">
+➕ Yangi Kurs Qo'shish
+</a>
+
+<div class="footer">
+🌟 Bilim — muvaffaqiyat sari birinchi qadam.
+</div>
+
+</div>
+
+</body>
+</html>

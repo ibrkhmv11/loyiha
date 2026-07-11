@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>📚 Kurslar Ro'yxati</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:linear-gradient(-45deg,#667eea,#764ba2,#43cea2,#185a9d);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+min-height:100vh;
+padding:50px;
+
+}
+
+@keyframes bg{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+h1{
+
+text-align:center;
+color:white;
+font-size:45px;
+margin-bottom:50px;
+animation:show .8s;
+
+}
+
+@keyframes show{
+
+from{
+opacity:0;
+transform:translateY(-30px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.container{
+
+max-width:1000px;
+margin:auto;
+
+}
+
+.card{
+
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(15px);
+border-radius:20px;
+padding:25px;
+margin-bottom:25px;
+box-shadow:0 15px 35px rgba(0,0,0,.25);
+transition:.35s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px) scale(1.02);
+
+}
+
+.course-name{
+
+font-size:26px;
+font-weight:bold;
+margin-bottom:15px;
+
+}
+
+.course-name a{
+
+text-decoration:none;
+color:#fff176;
+transition:.3s;
+
+}
+
+.course-name a:hover{
+
+color:white;
+
+}
+
+.price{
+
+font-size:18px;
+color:white;
+margin-bottom:15px;
+
+}
+
+.btn{
+
+display:inline-block;
+padding:10px 22px;
+border-radius:12px;
+text-decoration:none;
+font-weight:bold;
+margin-right:10px;
+transition:.35s;
+
+}
+
+.detail{
+
+background:#2196f3;
+color:white;
+
+}
+
+.detail:hover{
+
+background:#1565c0;
+transform:scale(1.05);
+
+}
+
+.actions{
+
+text-align:center;
+margin-top:40px;
+
+}
+
+.add{
+
+background:#4caf50;
+color:white;
+
+}
+
+.add:hover{
+
+background:#2e7d32;
+transform:translateY(-5px);
+
+}
+
+.back{
+
+background:#ff9800;
+color:white;
+
+}
+
+.back:hover{
+
+background:#ef6c00;
+transform:translateY(-5px);
+
+}
+
+.footer{
+
+text-align:center;
+margin-top:40px;
+color:white;
+font-size:15px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📚 Kurslar Ro'yxati</h1>
+
+<div class="container">
+
+{% for cour in courses %}
+
+<div class="card">
+
+<div class="course-name">
+📖
+<a href="{% url 'det_course' cour.id %}">
+{{ cour.title }}
+</a>
+</div>
+
+<div class="price">
+💰 <strong>Narxi:</strong> {{ cour.price }} so'm
+</div>
+
+<a href="{% url 'det_course' cour.id %}" class="btn detail">
+👁 Batafsil
+</a>
+
+</div>
+
+{% empty %}
+
+<div class="card">
+
+<h2 style="text-align:center;color:white;">
+😔 Hozircha hech qanday kurs mavjud emas.
+</h2>
+
+</div>
+
+{% endfor %}
+
+<div class="actions">
+
+<a href="{% url 'create_course' %}" class="btn add">
+➕ Yangi Kurs Qo'shish
+</a>
+
+<a href="{% url 'kirish' %}" class="btn back">
+🏠 Bosh Sahifaga Qaytish
+</a>
+
+</div>
+
+<div class="footer">
+
+🌟 Bilim – kelajak sari qo'yilgan eng yaxshi sarmoya.
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>✏️ Kursni O'zgartirish</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+    background:linear-gradient(-45deg,#2193b0,#6dd5ed,#38ef7d,#11998e);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+    padding:30px 0;
+    overflow-y:auto;
+
+}
+
+@keyframes bg{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+.container{
+
+    width:520px;
+    max-width:95%;
+    margin:auto;
+
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(15px);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+
+}
+
+.icon{
+
+    font-size:55px;
+    text-align:center;
+    animation:bounce 2s infinite;
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-8px);
+}
+
+}
+
+h1{
+
+    text-align:center;
+    color:white;
+    margin:15px 0 8px;
+    font-size:38px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+    color:white;
+    margin-bottom:25px;
+    font-size:15px;
+
+}
+
+form p{
+
+    margin-bottom:18px;
+
+}
+
+label{
+
+    display:block;
+    color:black;
+    font-weight:600;
+    margin-bottom:8px;
+
+}
+
+input,
+textarea,
+select{
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+    transform:scale(1.02);
+    box-shadow:0 0 15px rgba(255,255,255,.7);
+
+}
+
+textarea{
+
+    min-height:120px;
+    resize:vertical;
+
+}
+
+.buttons{
+
+    margin-top:25px;
+
+    display:flex;
+
+    gap:15px;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+}
+
+button{
+
+    background:#4CAF50;
+
+    color:black;
+
+    border:none;
+
+    padding:12px 28px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:translateY(-4px);
+
+    background:#2E7D32;
+
+}
+
+.back{
+
+    background:#2196F3;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:12px 28px;
+
+    border-radius:12px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.back:hover{
+
+    background:#1565C0;
+
+    transform:translateY(-4px);
+
+}
+
+.footer{
+
+    margin-top:20px;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:13px;
+
+}
+
+@media(max-width:600px){
+
+.buttons{
+
+    flex-direction:column;
+
+}
+
+button,
+.back{
+
+    width:100%;
+    text-align:center;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="icon">
+✏️📚
+</div>
+
+<h1>Kursni O'zgartirish</h1>
+
+<div class="subtitle">
+🚀 Kurs ma'lumotlarini yangilang
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<div class="buttons">
+
+<button type="submit">
+💾 Saqlash
+</button>
+
+<a href="{% url 'det_course' courses.id %}" class="back">
+⬅️ Ortga
+</a>
+
+</div>
+
+</form>
+
+<div class="footer">
+🌟 Yangilangan ma'lumotlar saqlangandan so'ng darhol kuchga kiradi.
+</div>
+
+</div>
+
+</body>
+</html>
